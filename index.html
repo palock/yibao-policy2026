@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="中国医疗保险报销政策查询平台 - 提供北京、吉林、河南等省市职工医保与居民医保报销比例、起付线、封顶线等政策信息">
+<meta name="keywords" content="医疗保险,医保报销,职工医保,居民医保,起付线,封顶线,报销比例,北京医保,吉林医保,河南医保">
+<meta name="author" content="医保政策通">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="医保政策通 - 全国医保报销政策一键查">
+<meta property="og:description" content="提供北京、吉林、河南等省市职工医保与居民医保报销政策查询，支持地区切换、字号调节，老年人友好设计">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://yibao.example.com">
+<title>医保政策通 - 全国医保报销政策一键查</title>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "医保政策通",
+  "description": "中国医疗保险报销政策查询平台",
+  "url": "https://yibao.example.com"
+}
+</script>
+</head>
+<body>
+<!-- 顶部导航 -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <div class="logo-area">
+      <span class="logo-icon" aria-hidden="true">🏥</span>
+      <h1 class="site-title">医保政策通</h1>
+    </div>
+    <nav class="header-nav" role="navigation" aria-label="主导航">
+      <a href="#home" class="nav-link active" data-section="home">首页</a>
+      <a href="#policy" class="nav-link" data-section="policy">政策查询</a>
+      <a href="#guide" class="nav-link" data-section="guide">报销指南</a>
+      <a href="#video" class="nav-link" data-section="video">视频解读</a>
+      <a href="#links" class="nav-link" data-section="links">官方链接</a>
+    </nav>
+    <div class="header-tools">
+      <button class="font-toggle" id="fontToggle" aria-label="切换字号" title="切换字号">
+        <span class="font-icon">Aa</span>
+        <span class="font-label">字号</span>
+      </button>
+      <!-- 移动端菜单按钮 -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </div>
+  <!-- 字号选择面板 -->
+  <div class="font-panel" id="fontPanel" role="dialog" aria-label="字号设置" hidden>
+    <p class="font-panel-title">选择字号</p>
+    <div class="font-options">
+      <button class="font-btn" data-size="small">标准</button>
+      <button class="font-btn active" data-size="medium">较大</button>
+      <button class="font-btn" data-size="large">特大</button>
+    </div>
+  </div>
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#home" class="mobile-nav-link active" data-section="home">首页</a>
+    <a href="#policy" class="mobile-nav-link" data-section="policy">政策查询</a>
+    <a href="#guide" class="mobile-nav-link" data-section="guide">报销指南</a>
+    <a href="#video" class="mobile-nav-link" data-section="video">视频解读</a>
+    <a href="#links" class="mobile-nav-link" data-section="links">官方链接</a>
+  </div>
+</header>
+
+<main id="main-content" role="main">
+<!-- 首页 Hero -->
+<section id="home" class="hero-section">
+  <div class="hero-content">
+    <h2 class="hero-title">医保报销政策<br>一键查询</h2>
+    <p class="hero-desc">覆盖全国主要省市，职工医保、居民医保报销比例、起付线、封顶线一目了然</p>
+    <div class="hero-search">
+      <label for="provinceSelectHero" class="sr-only">选择省份</label>
+      <select id="provinceSelectHero" class="region-select" aria-label="选择省份">
+        <option value="">请选择省份</option>
+        <option value="beijing">北京市</option>
+        <option value="jilin">吉林省</option>
+        <option value="henan">河南省</option>
+        <option value="hubei">湖北省</option>
+        <option value="zhejiang">浙江省</option>
+        <option value="guangdong">广东省</option>
+        <option value="sichuan">四川省</option>
+        <option value="jiangsu">江苏省</option>
+      </select>
+      <label for="citySelectHero" class="sr-only">选择地市</label>
+      <select id="citySelectHero" class="region-select" aria-label="选择地市" disabled>
+        <option value="">请选择地市</option>
+      </select>
+      <button class="search-btn" id="searchBtnHero">查询政策</button>
+    </div>
+  </div>
+</section>
+
+<!-- 政策查询 -->
+<section id="policy" class="policy-section">
+  <div class="section-inner">
+    <h2 class="section-title">📋 医保报销政策查询</h2>
+    <div class="policy-controls">
+      <div class="control-group">
+        <label for="provinceSelect" class="control-label">所在省份</label>
+        <select id="provinceSelect" class="region-select-lg" aria-label="选择省份">
+          <option value="">请选择省份</option>
+          <option value="beijing">北京市</option>
+          <option value="jilin">吉林省</option>
+          <option value="henan">河南省</option>
+          <option value="hubei">湖北省</option>
+          <option value="zhejiang">浙江省</option>
+          <option value="guangdong">广东省</option>
+          <option value="sichuan">四川省</option>
+          <option value="jiangsu">江苏省</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="citySelect" class="control-label">所在地市</label>
+        <select id="citySelect" class="region-select-lg" aria-label="选择地市" disabled>
+          <option value="">请先选择省份</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="insuranceType" class="control-label">保险类型</label>
+        <select id="insuranceType" class="region-select-lg" aria-label="选择保险类型">
+          <option value="employee">职工医保</option>
+          <option value="resident">居民医保</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="personType" class="control-label">人员类别</label>
+        <select id="personType" class="region-select-lg" aria-label="选择人员类别">
+          <option value="active">在职人员</option>
+          <option value="retired">退休人员</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="policyResult" class="policy-result" hidden>
+      <!-- 动态渲染政策内容 -->
+    </div>
+
+    <div id="policyPlaceholder" class="policy-placeholder">
+      <div class="placeholder-icon">🔍</div>
+      <p>请选择您所在的地区，查看当地医保报销政策</p>
+      <p class="placeholder-hint">支持北京、吉林、河南等省市查询</p>
+    </div>
+  </div>
+</section>
+
+<!-- 报销指南 -->
+<section id="guide" class="guide-section">
+  <div class="section-inner">
+    <h2 class="section-title">📖 报销指南</h2>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <div class="guide-icon">💡</div>
+        <h3>什么是起付线？</h3>
+        <p>起付线又称"门槛费"，是医保开始报销前需要个人先自付的金额。只有超过起付线的合规医疗费用，医保才按比例报销。</p>
+        <div class="guide-example">
+          <span class="example-label">举例</span>
+          <span>北京职工门诊起付线1800元，意味着全年门诊花费超过1800元的部分才能报销。</span>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-icon">📊</div>
+        <h3>报销比例怎么算？</h3>
+        <p>报销比例指医保基金承担的费用比例。报销金额 = (合规费用 - 起付线) × 报销比例。</p>
+        <div class="guide-example">
+          <span class="example-label">举例</span>
+          <span>合规费用5000元，起付线1800元，报销比例70%，则报销(5000-1800)×70% = 2240元。</span>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-icon">🧮</div>
+        <h3>什么是封顶线？</h3>
+        <p>封顶线是医保基金一年内最多能报销的金额上限。超过封顶线的部分需要个人自付或通过大病保险报销。</p>
+        <div class="guide-example">
+          <span class="example-label">举例</span>
+          <span>北京职工住院封顶50万元，即一年内医保最多报销50万。</span>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-icon">🏥</div>
+        <h3>医院级别影响报销</h3>
+        <p>医院等级越高，起付线越高，报销比例越低。小病去社区医院，报销更多；大病去三甲医院，保障更强。</p>
+        <div class="guide-example">
+          <span class="example-label">建议</span>
+          <span>常见病、慢性病优先选择社区或一级医院，报销比例更高，个人花费更少。</span>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-icon">💊</div>
+        <h3>甲乙丙类药的区别</h3>
+        <p>甲类药全额纳入报销范围；乙类药需个人先自付一部分（通常10%），剩余部分再按比例报销；丙类药医保不报销。</p>
+        <div class="guide-example">
+          <span class="example-label">提示</span>
+          <span>就医时可主动询问医生，优先使用甲类药和医保目录内药品，减轻个人负担。</span>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-icon">🔄</div>
+        <h3>大病保险二次报销</h3>
+        <p>基本医保报销后，个人负担的合规费用超过大病保险起付线，可享受大病保险二次报销，比例更高。</p>
+        <div class="guide-example">
+          <span class="example-label">提示</span>
+          <span>大病保险通常自动结算，无需额外申请。具体政策各地不同。</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 视频解读 -->
+<section id="video" class="video-section">
+  <div class="section-inner">
+    <h2 class="section-title">🎬 视频解读</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-placeholder" data-video="1">
+          <div class="play-btn" aria-hidden="true">▶</div>
+          <p>医保报销基本流程详解</p>
+        </div>
+        <div class="video-info">
+          <h3>医保报销基本流程详解</h3>
+          <p>3分钟看懂医保报销全流程，从挂号到结算一目了然</p>
+          <span class="video-tag">基础入门</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-placeholder" data-video="2">
+          <div class="play-btn" aria-hidden="true">▶</div>
+          <p>职工医保与居民医保的区别</p>
+        </div>
+        <div class="video-info">
+          <h3>职工医保 vs 居民医保</h3>
+          <p>两种医保到底有什么不同？哪种更划算？看完就明白</p>
+          <span class="video-tag">对比分析</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-placeholder" data-video="3">
+          <div class="play-btn" aria-hidden="true">▶</div>
+          <p>跨省异地就医怎么报销</p>
+        </div>
+        <div class="video-info">
+          <h3>跨省异地就医报销指南</h3>
+          <p>在外地看病怎么用医保？备案流程、报销比例一次讲清</p>
+          <span class="video-tag">异地就医</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 官方链接 -->
+<section id="links" class="links-section">
+  <div class="section-inner">
+    <h2 class="section-title">🔗 官方权威链接</h2>
+    <p class="links-desc">以下为各地医保局及国家医保局官方网站，可查询最新政策及办理业务</p>
+    <div class="links-grid">
+      <a href="https://www.nhsa.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问国家医保局官网">
+        <div class="link-icon">🏛️</div>
+        <div class="link-text">
+          <h3>国家医疗保障局</h3>
+          <p>全国医保政策权威发布</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://fw.ybj.beijing.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问北京医保局官网">
+        <div class="link-icon">📍</div>
+        <div class="link-text">
+          <h3>北京市医疗保障局</h3>
+          <p>北京医保政策及办事服务</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://ybj.jl.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问吉林医保局官网">
+        <div class="link-icon">📍</div>
+        <div class="link-text">
+          <h3>吉林省医疗保障局</h3>
+          <p>吉林医保政策及办事服务</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://ylbzj.henan.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问河南医保局官网">
+        <div class="link-icon">📍</div>
+        <div class="link-text">
+          <h3>河南省医疗保障局</h3>
+          <p>河南医保政策及办事服务</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://www.12333.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问12333社保服务">
+        <div class="link-icon">📞</div>
+        <div class="link-text">
+          <h3>12333社保服务</h3>
+          <p>社保医保咨询热线及在线服务</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://fuwu.nhsa.gov.cn/" target="_blank" rel="noopener noreferrer" class="link-card" aria-label="访问国家医保服务平台">
+        <div class="link-icon">🖥️</div>
+        <div class="link-text">
+          <h3>国家医保服务平台</h3>
+          <p>医保查询、异地备案等在线办理</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 免责声明 -->
+<section class="disclaimer-section">
+  <div class="section-inner">
+    <div class="disclaimer-box">
+      <h3>⚠️ 温馨提示</h3>
+      <p>本网站所展示的医保政策信息来源于各地医保局公开资料，仅供参考学习使用。政策可能随时调整，具体报销标准请以当地医保经办机构最新公布为准。如有疑问，请拨打当地<strong>12393</strong>医保服务热线咨询。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 底部 -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-info">
+      <p class="footer-brand">🏥 医保政策通</p>
+      <p class="footer-desc">让医保政策不再难懂</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">首页</a>
+      <a href="#policy">政策查询</a>
+      <a href="#guide">报销指南</a>
+      <a href="#links">官方链接</a>
+    </div>
+    <div class="footer-copy">
+      <p>© 2026 医保政策通 · 仅供参考，以当地政策为准</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 回到顶部 -->
+<button class="back-to-top" id="backToTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
